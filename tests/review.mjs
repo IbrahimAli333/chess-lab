@@ -102,7 +102,7 @@ check(secs < 90, 'full review finished in under 90 seconds', secs.toFixed(1) + '
 
 // Every move has a rating badge and the counts add up.
 const NAMES = ['Brilliant', 'Great', 'Best', 'Excellent', 'Good', 'Book', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder'];
-const moves = await page.$$eval('#ml .mb', bs => bs.map(b => ({ san: b.lastChild.textContent, sym: (b.querySelector('.dot') || {}).textContent || '' })));
+const moves = await page.$$eval('#ml .mb', bs => bs.map(b => ({ san: b.dataset.san, sym: (b.querySelector('.dot') || {}).textContent || '' })));
 check(moves.length === 56 && moves.every(m => m.sym), 'all 56 moves have a rating badge', moves.filter(m => m.sym).length + ' rated');
 const counts = await page.$$eval('#counts .r', rs => rs.slice(1).map(r => [r.children[0].lastChild.textContent, +r.children[1].textContent, +r.children[2].textContent]));
 const total = counts.reduce((a, c) => a + c[1] + c[2], 0);
