@@ -26,7 +26,7 @@ if (!url) { local = await serve(); url = local.url; }
 const browser = await chromium.launch({ headless: !flag('headed') });
 
 // Can this machine reach the two outside services? Asked from a real page, so proxies and CORS count.
-const probe = await browser.newPage();
+const probe = await browser.newPage({ serviceWorkers: 'block' });
 await probe.goto(url, { waitUntil: 'domcontentloaded' });
 const reach = await probe.evaluate(async () => {
   const ok = async u => { try { const c = new AbortController(); setTimeout(() => c.abort(), 10000); return (await fetch(u, { signal: c.signal })).ok; } catch (e) { return false; } };
@@ -37,7 +37,9 @@ const mockCC = flag('mock') || !reach.cc;
 if (mockCC) console.log('NOTE  chess.com API ' + (flag('mock') ? 'not called (--mock)' : 'is not reachable from here') + ': the recent games list is answered from fixtures.mjs');
 if (!reach.fonts) console.log('NOTE  Google Fonts is not reachable from here: the font check is skipped');
 
-const page = await browser.newPage();
+// The offline service worker fetches api.chess.com itself, where page.route cannot answer for it,
+// so these pages run without it. features.mjs tests the service worker and offline use.
+const page = await browser.newPage({ serviceWorkers: 'block' });
 if (mockCC) await mockChessCom(page);
 if (!reach.fonts) await page.route(u => /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname), r => r.fulfill({ status: 200, contentType: 'text/css', headers: { 'Access-Control-Allow-Origin': '*' }, body: '' }));
 const reqs = [], bad = [], errors = [];
@@ -100,7 +102,7 @@ check(secs < 90, 'full review finished in under 90 seconds', secs.toFixed(1) + '
 
 // Every move has a rating badge and the counts add up.
 const NAMES = ['Brilliant', 'Great', 'Best', 'Excellent', 'Good', 'Book', 'Inaccuracy', 'Mistake', 'Miss', 'Blunder'];
-const moves = await page.$$eval('#ml .mb', bs => bs.map(b => ({ san: b.lastChild.textContent, sym: (b.querySelector('.dot') || {}).textContent || '' })));
+const moves = await page.$$eval('#ml .mb', bs => bs.map(b => ({ san: b.dataset.san, sym: (b.querySelector('.dot') || {}).textContent || '' })));
 check(moves.length === 56 && moves.every(m => m.sym), 'all 56 moves have a rating badge', moves.filter(m => m.sym).length + ' rated');
 const counts = await page.$$eval('#counts .r', rs => rs.slice(1).map(r => [r.children[0].lastChild.textContent, +r.children[1].textContent, +r.children[2].textContent]));
 const total = counts.reduce((a, c) => a + c[1] + c[2], 0);
@@ -184,6 +186,8 @@ check(gb.dots >= nBad && gb.path === 2 && await label() === '14... ' + moves[27]
 // laptop layout: board and lesson are both fully on screen without scrolling
 await page.setViewportSize({ width: 1366, height: 768 });
 await page.click('#bFirst'); await page.click('#bNextM');
+// start from the top: earlier steps may have scrolled the page (Netlify previews add a toolbar that makes it taller)
+await page.evaluate(() => scrollTo(0, 0));
 const fit = await page.evaluate(() => { const r = id => document.getElementById(id).getBoundingClientRect(), b = r('board'), n = r('note'), nv = r('bNext'), box = document.querySelector('.notebox'); return { scrollY, vh: innerHeight, board: b.top >= 0 && b.bottom <= innerHeight, nav: nv.bottom <= innerHeight, note: n.top >= 0 && n.bottom <= innerHeight, noScrollInNote: box.scrollHeight <= box.clientHeight + 1, noteBox: box.clientHeight, moves: Math.round(document.getElementById('sp-moves').getBoundingClientRect().height) }; });
 check(fit.scrollY === 0 && fit.board && fit.nav && fit.note && fit.noScrollInNote, 'at 1366x768 the board, its buttons and the whole lesson are visible together without scrolling', JSON.stringify(fit));
 await page.setViewportSize({ width: 1280, height: 720 });
@@ -223,7 +227,7 @@ const oldCard = await page.$eval('#note', n => ({ why: (n.querySelector('.why') 
 check(/\.$/.test(oldCard.why) && oldCard.best, 'a game saved without engine lines still gets an explanation and the best move', oldCard.why);
 
 // ---- phone: nothing wider than a 360 px screen, controls big enough to tap ----
-const phone = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+const phone = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
 const pp = await phone.newPage();
 if (mockCC) await mockChessCom(pp);
 await pp.addInitScript(g => { try { localStorage.setItem('ccr-games', g); } catch (e) {} }, JSON.stringify(after.games));
