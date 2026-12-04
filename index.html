@@ -51,7 +51,7 @@ input[type=text]{font:16px Manrope,system-ui,sans-serif;min-height:44px;padding:
 .tabs a[aria-current=page]{background:#3D5437;color:#fff}
 .top button{border-color:#5B7353;background:#2E3F2A;color:#EEF1E8;white-space:nowrap}
 .tprog{height:3px}.tprog>div{height:100%;width:0;background:#A5D86A;transition:width .3s}
-@media(max-width:700px){h1 .bl{display:none}}
+@media(max-width:900px){h1 .bl{display:none}}
 @media(max-width:520px){.lg{display:none}h1{position:absolute;left:-9999px}.tabs a{padding:0 10px}.bar{gap:6px}.top button{padding:0 12px}}
 .view{padding:16px max(4vw,16px) 28px}
 /* load a game */
@@ -215,6 +215,47 @@ footer{color:var(--muted);font-size:13px;padding:0 max(4vw,16px) 28px}
 .pc-bR{background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=');}
 .pc-bQ{background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+');}
 .pc-bK{background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4=');}
+/* Clean pass. One accent: the lesson card carries a stripe in the colour of the move's rating.
+   Everything around it is quieter: fewer borders (tints instead), sentence-case labels,
+   one radius scale (14 cards, 10 controls, 999 chips), tighter lists on a laptop. */
+.notebox{border:0;border-left:4px solid var(--acc,var(--line));padding:14px 16px}
+.mtools{gap:6px;margin-bottom:12px}
+.mtools button{border:0;background:var(--soft);padding:0 12px;font-size:14px}
+.mtools button:disabled{opacity:.35}
+.mtools span{font-weight:600;color:var(--muted)}
+.lesson{gap:12px;margin-top:10px}
+.lesson dt{text-transform:none;letter-spacing:0;font-size:13px;font-weight:700;color:var(--muted)}
+.lesson dd{margin-top:2px}
+.nh{padding-bottom:2px}
+.lnb{border:0;background:var(--soft)}
+.graph{border-radius:12px}
+.graph .gcap{background:var(--panel);padding:1px 7px;border-radius:999px;top:6px;opacity:.9}
+.stabs{border:0;background:var(--soft);padding:3px;gap:3px;border-radius:12px}
+.stabs button{border-radius:9px;color:var(--muted)}
+.stabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.spanel>.panel{border:0;background:transparent;padding:6px 2px 2px}
+.spanel>.panel+.panel{margin-top:6px;border-top:1px solid var(--line);border-radius:0;padding-top:16px}
+.ev{outline:1px solid var(--line)}
+.bs{display:none}@media(max-width:900px){h1 .bs{display:inline}}
+.pbar{font-size:15px}
+.chip{background:var(--soft);font-size:13px}
+/* lists */
+.pzi{border:0;border-radius:10px;background:transparent;min-height:44px;margin:0!important;padding:0 8px}
+.pzi:hover{background:var(--soft)}
+.pzi b{display:inline-flex;align-items:center;gap:8px}
+#pzList .pzi+.pzi{box-shadow:0 -1px 0 var(--line)}
+.tm{border-color:transparent;background:var(--soft)}
+.km{border:0;background:var(--soft)}
+.ln{border-color:transparent;background:var(--soft)}
+.ln.on{border-color:var(--go)}
+/* laptop only: tighter controls and lists (phones keep 44 px touch targets) */
+@media(min-width:960px) and (hover:hover){.ml .mb{min-height:36px}.ml .n{padding-top:9px}.ml{gap:0 6px}.mtools button,.lnb{min-height:36px}.stabs button{min-height:38px}}
+/* footer: one short line, the full credits a tap away */
+footer{font-size:13px;line-height:1.6}
+footer summary{cursor:pointer;color:var(--muted);font-weight:600;min-height:44px;display:flex;align-items:center}
+footer details p{margin:0 0 8px;max-width:80ch}
+/* phone: the game title above the board */
+@media(max-width:959px){.rhead{order:0}}
 </style>
 </head>
 <body>
@@ -337,7 +378,7 @@ footer{color:var(--muted);font-size:13px;padding:0 max(4vw,16px) 28px}
 </div>
 </div></section>
 </main>
-<footer><div class="wrapc">Engine: Stockfish 19 lite, built for the web by Stockfish.js (GPLv3, source at github.com/nmrugg/stockfish.js and github.com/official-stockfish/Stockfish). It runs on several threads when your browser allows it, with a single-threaded build and Stockfish 10 as fallbacks. Everything runs in your browser. Engine in use: <span id="engName">starts with your first review</span>. Deep check loads the full Stockfish 19 network from unpkg.com (npm package stockfish 19.0.1, GPLv3) only when you press it. Move logic: chess.js (BSD 2-Clause). Pieces by Colin M.L. Burnett (CC BY-SA 3.0). Opening names: lichess-org/chess-openings (CC0). Ratings follow chess.com's style but are not identical to it.</div></footer>
+<footer><div class="wrapc"><details><summary>Engine and credits</summary><p>Engine: Stockfish 19 lite, built for the web by Stockfish.js (GPLv3, source at github.com/nmrugg/stockfish.js and github.com/official-stockfish/Stockfish). It runs on several threads when your browser allows it, with a single-threaded build and Stockfish 10 as fallbacks. Everything runs in your browser. Engine in use: <span id="engName">starts with your first review</span>. Deep check loads the full Stockfish 19 network from unpkg.com (npm package stockfish 19.0.1, GPLv3) only when you press it. Move logic: chess.js (BSD 2-Clause). Pieces by Colin M.L. Burnett (CC BY-SA 3.0). Opening names: lichess-org/chess-openings (CC0). Ratings follow chess.com's style but are not identical to it.</p></details></div></footer>
 
 <script src="chess.js"></script>
 <script>
@@ -377,7 +418,7 @@ let uname='';try{uname=localStorage.getItem('ccr-user')||''}catch(e){}
 if(!uname){try{const lh=JSON.parse(localStorage.getItem('ccr-games')||'[]');const d=Array.isArray(lh)&&lh.find(x=>x&&x.white&&x.black&&x.me);if(d){uname=d.me==='b'?d.black:d.white;localStorage.setItem('ccr-user',uname)}}catch(e){}}
 const isOwner=()=>uname.toLowerCase()===OWNER.user;
 let SITE='Chess Lab';
-function brand(){SITE=isOwner()?OWNER.name+"'s Chess Lab":'Chess Lab';$('brand').innerHTML=isOwner()?'<span class="bl">'+esc(OWNER.name)+"'s </span>chess lab":'Chess lab';const t=document.title.split(' | ');document.title=(t.length>1?t[0]+' | ':'')+SITE}
+function brand(){SITE=isOwner()?OWNER.name+"'s Chess Lab":'Chess Lab';$('brand').innerHTML=isOwner()?'<span class="bl">'+esc(OWNER.name)+"'s chess lab</span><span class=\"bs\">Chess lab</span>":'Chess lab';const t=document.title.split(' | ');document.title=(t.length>1?t[0]+' | ':'')+SITE}
 brand();
 $('uname').value=uname;
 $('uname').addEventListener('change',()=>{uname=$('uname').value.trim();try{localStorage.setItem('ccr-user',uname)}catch(e){}brand();
@@ -451,7 +492,7 @@ if(c){const me=v=>fmt(G.me==='w'?v:-v),L=BAD.includes(c)?coachMove(G,i):null,bs=
 n='<div class="nh"><span class="lab"><b>'+badge(c)+' '+esc(mlab(i))+' '+IS[c]+'</b></span>'+(G.ev[i]!=null&&G.ev[i-1]!=null?'<span class="evl">Eval for you: '+me(G.ev[i-1])+' to '+me(G.ev[i])+'</span>':'')+'</div>';
 if(L&&L.best.length)n+=lessonHtml(L);else if(bs)n+=(L?lessonHtml(L):'')+'<div class="mut" style="margin-top:8px"><span class="arrkey"></span>Best was '+esc(bs)+'</div>'+LINEBTN}
 else n=esc(who)+' played '+esc(G.san[i-1])+'. <span class="mut">Stockfish is still checking this move.</span>'}
-$('note').innerHTML=n;document.dispatchEvent(new Event('cl:draw'));
+$('note').innerHTML=n;$('note').parentNode.style.setProperty('--acc',i&&G.cls[i]?C[G.cls[i]][1]:'var(--line)');document.dispatchEvent(new Event('cl:draw'));
 document.querySelectorAll('.mb').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
 // keep the current move visible in whichever box scrolls (the list on phones, the tab panel on laptops)
 const on=document.querySelector('.mb.on');if(on&&!$('sp-moves').hidden){const box=getComputedStyle($('ml')).overflowY==='visible'?$('sp-moves'):$('ml'),r=on.getBoundingClientRect(),q=box.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)box.scrollTop+=r.top-q.top-q.height/2+r.height/2}}
