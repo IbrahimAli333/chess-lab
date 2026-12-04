@@ -26,7 +26,7 @@ if (!url) { local = await serve(); url = local.url; }
 const browser = await chromium.launch({ headless: !flag('headed') });
 
 // Can this machine reach the two outside services? Asked from a real page, so proxies and CORS count.
-const probe = await browser.newPage();
+const probe = await browser.newPage({ serviceWorkers: 'block' });
 await probe.goto(url, { waitUntil: 'domcontentloaded' });
 const reach = await probe.evaluate(async () => {
   const ok = async u => { try { const c = new AbortController(); setTimeout(() => c.abort(), 10000); return (await fetch(u, { signal: c.signal })).ok; } catch (e) { return false; } };
@@ -37,7 +37,9 @@ const mockCC = flag('mock') || !reach.cc;
 if (mockCC) console.log('NOTE  chess.com API ' + (flag('mock') ? 'not called (--mock)' : 'is not reachable from here') + ': the recent games list is answered from fixtures.mjs');
 if (!reach.fonts) console.log('NOTE  Google Fonts is not reachable from here: the font check is skipped');
 
-const page = await browser.newPage();
+// The offline service worker fetches api.chess.com itself, where page.route cannot answer for it,
+// so these pages run without it. features.mjs tests the service worker and offline use.
+const page = await browser.newPage({ serviceWorkers: 'block' });
 if (mockCC) await mockChessCom(page);
 if (!reach.fonts) await page.route(u => /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname), r => r.fulfill({ status: 200, contentType: 'text/css', headers: { 'Access-Control-Allow-Origin': '*' }, body: '' }));
 const reqs = [], bad = [], errors = [];
@@ -223,7 +225,7 @@ const oldCard = await page.$eval('#note', n => ({ why: (n.querySelector('.why') 
 check(/\.$/.test(oldCard.why) && oldCard.best, 'a game saved without engine lines still gets an explanation and the best move', oldCard.why);
 
 // ---- phone: nothing wider than a 360 px screen, controls big enough to tap ----
-const phone = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+const phone = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
 const pp = await phone.newPage();
 if (mockCC) await mockChessCom(pp);
 await pp.addInitScript(g => { try { localStorage.setItem('ccr-games', g); } catch (e) {} }, JSON.stringify(after.games));
