@@ -186,6 +186,8 @@ check(gb.dots >= nBad && gb.path === 2 && await label() === '14... ' + moves[27]
 // laptop layout: board and lesson are both fully on screen without scrolling
 await page.setViewportSize({ width: 1366, height: 768 });
 await page.click('#bFirst'); await page.click('#bNextM');
+// start from the top: earlier steps may have scrolled the page (Netlify previews add a toolbar that makes it taller)
+await page.evaluate(() => scrollTo(0, 0));
 const fit = await page.evaluate(() => { const r = id => document.getElementById(id).getBoundingClientRect(), b = r('board'), n = r('note'), nv = r('bNext'), box = document.querySelector('.notebox'); return { scrollY, vh: innerHeight, board: b.top >= 0 && b.bottom <= innerHeight, nav: nv.bottom <= innerHeight, note: n.top >= 0 && n.bottom <= innerHeight, noScrollInNote: box.scrollHeight <= box.clientHeight + 1, noteBox: box.clientHeight, moves: Math.round(document.getElementById('sp-moves').getBoundingClientRect().height) }; });
 check(fit.scrollY === 0 && fit.board && fit.nav && fit.note && fit.noScrollInNote, 'at 1366x768 the board, its buttons and the whole lesson are visible together without scrolling', JSON.stringify(fit));
 await page.setViewportSize({ width: 1280, height: 720 });
